@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detectando força bruta em logs de autenticação — Juan Carlos Loiola</title>
+<meta name="description" content="O que aprendi construindo um detector de força bruta em logs de autenticação com janela deslizante, como estudo de Blue Team.">
+<style>
+  :root{--bg:#0b0f17;--card:#131e30;--border:#22334f;--text:#e8eef7;--muted:#9fb0c7;--accent:#38bdf8;--accent-2:#34d399}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--border);padding:16px 0}
+  header a{color:var(--muted);text-decoration:none;font-weight:600}
+  header a:hover{color:var(--text)}
+  main{padding:48px 0 64px}
+  .tag{font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-2)}
+  h1{font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.2;letter-spacing:-.02em;margin:12px 0 10px}
+  .meta{color:var(--muted);font-size:.94rem;margin-bottom:30px}
+  h2{font-size:1.3rem;margin:34px 0 10px}
+  p{color:var(--muted);margin-bottom:16px}
+  p b,li b{color:var(--text)}
+  ul{color:var(--muted);margin:0 0 16px 22px}
+  li{margin-bottom:8px}
+  code{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:.92em;color:var(--text)}
+  pre{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;overflow-x:auto;margin-bottom:18px}
+  pre code{background:none;border:none;padding:0}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .box{border:1px solid var(--border);border-left:3px solid var(--accent-2);border-radius:12px;padding:18px 20px;background:rgba(19,30,48,.55);margin-top:36px}
+  footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><a href="../index.html">← Voltar ao portfólio</a></div>
+</header>
+
+<main class="wrap">
+  <span class="tag">Blue Team · Cibersegurança defensiva</span>
+  <h1>Detectando força bruta em logs de autenticação</h1>
+  <p class="meta">Juan Carlos Loiola · nota de estudo</p>
+
+  <p>Meu foco de longo prazo é cibersegurança defensiva, na trilha Blue Team/SOC.
+  Ainda estou no começo dessa jornada — então, em vez de só consumir teoria, resolvi
+  construir um detector pequeno e entender, com as mãos no código, como uma das
+  detecções mais clássicas de um SOC funciona: <b>força bruta em login</b>.</p>
+
+  <p>Deixo claro desde já: é um <b>projeto de estudo</b>, com log de exemplo inventado.
+  Não é uma ferramenta que uso profissionalmente nem substitui um SIEM. O valor dele,
+  para mim, foi aprender o raciocínio por trás do alerta.</p>
+
+  <h2>O sinal que eu procurava</h2>
+  <p>Um usuário errando a senha uma ou duas vezes é rotina. O que chama atenção é o
+  padrão: <b>muitas falhas, do mesmo IP, em pouco tempo</b>, muitas vezes testando
+  vários usuários (admin, root, suporte...). No log de exemplo que criei, um único IP
+  acumula 7 falhas em menos de 6 minutos contra contas diferentes — enquanto, no
+  mesmo arquivo, há um login legítimo e um erro de digitação seguido de sucesso, que
+  <b>não</b> devem gerar alerta.</p>
+
+  <h2>Janela deslizante, não contagem simples</h2>
+  <p>A primeira ideia seria contar falhas por IP no arquivo inteiro. O problema: um IP
+  com 5 falhas espalhadas ao longo de um dia não é ataque, é gente esquecendo senha.
+  Por isso usei <b>janela deslizante</b>: o alerta só dispara se um número mínimo de
+  falhas (padrão: 5) acontecer dentro de uma janela curta de tempo (padrão: 10
+  minutos). Limite e janela são configuráveis pela linha de comando, porque cada
+  ambiente tem seu ritmo — e porque limiar mal calibrado vira ruído.</p>
+  <p>Além do alerta, o script resume o log: total de eventos, sucessos e falhas,
+  ranking de IPs e usuários, e quantas linhas inválidas foram ignoradas. Saída em
+  Markdown para leitura humana ou JSON para outro sistema consumir.</p>
+
+  <pre><code>python src/soc_log_analyzer.py data/auth-exemplo.log
+python src/soc_log_analyzer.py data/auth-exemplo.log --json
+python src/soc_log_analyzer.py data/auth-exemplo.log --limite 5 --janela 10</code></pre>
+
+  <h2>Testando o que não deve alertar</h2>
+  <p>Escrevi 8 testes automatizados, e o meu favorito é o caso negativo:
+  <b>falhas espalhadas no tempo não podem gerar alerta</b>. Em detecção, falso positivo
+  custa caro — analista que recebe alerta à toa começa a ignorar alerta de verdade.
+  Testar o silêncio do detector foi tão importante quanto testar o grito.</p>
+
+  <h2>O que aprendi</h2>
+  <ul>
+    <li><b>Contexto vale mais que contagem:</b> o mesmo número de falhas pode ser
+    ataque ou rotina, dependendo do tempo e do padrão de usuários.</li>
+    <li><b>Limiar é decisão, não constante:</b> limite e janela precisam ser ajustáveis
+    e pensados para o ambiente.</li>
+    <li><b>Log bagunçado é o normal:</b> linhas inválidas existem e o programa precisa
+    lidar com elas sem quebrar — contando e seguindo em frente.</li>
+  </ul>
+  <p>Os próximos passos que anotei são suportar formatos reais de log (como Windows e
+  Sysmon) e exportar alertas em CSV. É um começo pequeno, mas é assim que pretendo
+  construir a base: um conceito de cada vez, sempre com código e teste.</p>
+
+  <div class="box">
+    <p style="margin:0">Projeto completo, com código, log de exemplo e testes:
+    <a href="https://github.com/juanloiola/soc-log-analyzer-python" target="_blank" rel="noopener">github.com/juanloiola/soc-log-analyzer-python</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Juan Carlos Loiola Pereira de Oliveira · Brasília, DF</div>
+</footer>
+
+</body>
+</html>

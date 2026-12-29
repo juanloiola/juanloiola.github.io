@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juan Carlos Loiola — Portfólio</title>
+<meta name="description" content="Portfólio de Juan Carlos Loiola Pereira de Oliveira, Analista de Suporte N2 Sênior em Brasília/DF, em transição para desenvolvimento, infraestrutura e cibersegurança.">
+<style>
+  :root{
+    --bg:#0b0f17; --bg-soft:#101827; --card:#131e30; --card-hover:#17263d;
+    --border:#22334f; --text:#e8eef7; --muted:#9fb0c7; --accent:#38bdf8;
+    --accent-2:#34d399; --radius:16px; --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:radial-gradient(1100px 520px at 85% -10%,rgba(56,189,248,.16),transparent 60%),
+               radial-gradient(900px 480px at -10% 12%,rgba(52,211,153,.10),transparent 60%),
+               var(--bg);
+    color:var(--text);line-height:1.65;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header{
+    position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);
+    background:rgba(11,15,23,.82);border-bottom:1px solid var(--border);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+  .brand{font-weight:700;letter-spacing:.02em;color:var(--text)}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:18px;flex-wrap:wrap;font-size:.95rem}
+  .nav-links a{color:var(--muted)}
+  .nav-links a:hover{color:var(--text);text-decoration:none}
+  section{padding:56px 0 8px}
+  h1{font-size:clamp(2rem,5.4vw,3.3rem);line-height:1.12;letter-spacing:-.02em}
+  h2{font-size:clamp(1.45rem,3vw,1.9rem);letter-spacing:-.01em;margin-bottom:8px}
+  h2::after{content:"";display:block;width:52px;height:3px;border-radius:2px;margin-top:10px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+  h3{font-size:1.12rem;margin-bottom:6px}
+  p{color:var(--muted);max-width:72ch}
+  .hero{padding:76px 0 30px}
+  .eyebrow{color:var(--accent-2);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-bottom:14px}
+  .role{font-size:clamp(1.1rem,2.6vw,1.45rem);color:var(--text);margin:14px 0 6px;font-weight:600}
+  .place{color:var(--muted);margin-bottom:20px}
+  .hero p.lead{font-size:1.06rem}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{
+    display:inline-block;padding:11px 20px;border-radius:999px;font-weight:600;
+    border:1px solid var(--border);color:var(--text);background:var(--bg-soft);
+    transition:background .15s ease,border-color .15s ease,transform .15s ease;
+  }
+  .btn:hover{background:var(--card-hover);text-decoration:none;transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(90deg,#0284c7,#059669);border-color:transparent;color:#fff}
+  .en{
+    margin-top:34px;padding:18px 20px;border:1px solid var(--border);border-left:3px solid var(--accent);
+    border-radius:var(--radius);background:rgba(19,30,48,.55);
+  }
+  .en strong{color:var(--text)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:26px}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:22px;display:flex;flex-direction:column;gap:8px;
+    transition:background .15s ease,transform .15s ease,border-color .15s ease;
+  }
+  .card:hover{background:var(--card-hover);transform:translateY(-3px);border-color:#2e4a73}
+  .card p{flex:1;font-size:.97rem}
+  .tag{
+    align-self:flex-start;font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--accent-2);border:1px solid rgba(52,211,153,.4);border-radius:999px;padding:2px 10px;
+  }
+  .stack-line{font-size:.88rem;color:var(--muted)}
+  .stack-line b{color:var(--text);font-weight:600}
+  .card a.more{font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .chip{
+    border:1px solid var(--border);background:var(--bg-soft);border-radius:999px;
+    padding:7px 15px;font-size:.92rem;color:var(--text);
+  }
+  .chip small{color:var(--muted)}
+  .note{margin-top:16px;font-size:.94rem}
+  ul.clean{list-style:none;margin-top:20px;display:grid;gap:12px}
+  ul.clean li{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;
+  }
+  ul.clean b{color:var(--text)}
+  ul.clean span{color:var(--muted)}
+  .posts .card h3 a{color:var(--text)}
+  footer{
+    margin-top:72px;border-top:1px solid var(--border);padding:34px 0 44px;color:var(--muted);font-size:.94rem;
+  }
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (max-width:560px){
+    section{padding:42px 0 4px}
+    .hero{padding:52px 0 22px}
+    .nav-links{gap:12px;font-size:.9rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Navegação principal">
+      <a class="brand" href="#inicio">juan<span>loiola</span></a>
+      <div class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#stack">Stack</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#artigos">Artigos</a>
+        <a href="#formacao">Formação</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="inicio">
+    <p class="eyebrow">Portfólio</p>
+    <h1>Juan Carlos Loiola<br>Pereira de Oliveira</h1>
+    <p class="role">Analista de Suporte Técnico N2 Sênior</p>
+    <p class="place">Brasília, DF · aberto a oportunidades remotas</p>
+    <p class="lead">
+      Suporte e redes na prática, código como evolução: transformo problemas reais
+      de suporte, infraestrutura e segurança em projetos de estudo em Java, C# e
+      Python, em transição para desenvolvimento, infraestrutura e cibersegurança
+      defensiva (Blue Team/SOC).
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#projetos">Ver projetos</a>
+      <a class="btn" href="https://github.com/juanloiola" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/juan-carlos-8578252b3" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="en" lang="en">
+      <p><strong>EN:</strong> Senior IT Support Analyst (N2) based in Brasília, Brazil,
+      moving into software development, infrastructure and defensive cybersecurity
+      (Blue Team/SOC). I build study projects in Java, C# and Python around support
+      automation, network diagnostics and security fundamentals. Open to remote
+      opportunities.</p>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <h2>Sobre</h2>
+    <p>
+      Sou tecnólogo em Análise e Desenvolvimento de Sistemas e trabalho com suporte
+      técnico N1/N2, monitoramento de redes, Windows/Linux e Microsoft 365. Minha
+      base vem da operação: entender o problema do usuário, diagnosticar a causa e
+      resolver com processo — ITIL 4 faz parte do meu dia a dia.
+    </p>
+    <p style="margin-top:12px">
+      Agora estou levando essa experiência para o código. Os projetos deste portfólio
+      são <b style="color:var(--text)">projetos de estudo</b>, construídos a partir de situações reais de
+      suporte, redes e segurança: automação de relatórios de chamados, inventário de
+      endpoints, diagnóstico de rede e detecção em logs. Meu foco de longo prazo é
+      cibersegurança defensiva, na trilha Blue Team/SOC.
+    </p>
+  </section>
+
+  <section id="stack">
+    <h2>Stack</h2>
+    <div class="chips">
+      <span class="chip">Java</span>
+      <span class="chip">C# / .NET</span>
+      <span class="chip">Python</span>
+      <span class="chip">SQL / PostgreSQL <small>(básico)</small></span>
+      <span class="chip">APIs REST <small>(básico)</small></span>
+      <span class="chip">Docker <small>(básico)</small></span>
+      <span class="chip">Linux</span>
+      <span class="chip">Windows</span>
+      <span class="chip">Redes</span>
+      <span class="chip">Microsoft 365</span>
+      <span class="chip">Git / GitHub</span>
+      <span class="chip">Excel avançado</span>
+    </div>
+    <p class="note">
+      Sem inflar o currículo: Java, C# e Python são meu conhecimento de
+      desenvolvimento; SQL/PostgreSQL, APIs REST e Docker estão em nível básico,
+      em evolução com estudos e projetos.
+    </p>
+  </section>
+
+  <section id="projetos">
+    <h2>Projetos</h2>
+    <p>Seis projetos de estudo, cada um com README explicando o problema, como
+    executar e o que pratiquei — todos com testes automatizados rodando no
+    GitHub Actions a cada push.</p>
+
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Suporte e automação</span>
+        <h3>Helpdesk Insights</h3>
+        <p>Analisa chamados de suporte exportados em CSV e gera relatório de volume
+        por categoria e prioridade, tempo médio de resolução e chamados fora do SLA.</p>
+        <p class="stack-line"><b>Stack:</b> Python · testes com unittest</p>
+        <a class="more" href="https://github.com/juanloiola/helpdesk-insights-python" target="_blank" rel="noopener">Ver no GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Suporte e automação</span>
+        <h3>Endpoint Inventory</h3>
+        <p>Inventário de dispositivos em linha de comando: cadastro, listagem, busca
+        e remoção, com persistência em CSV e rejeição de patrimônio duplicado.</p>
+        <p class="stack-line"><b>Stack:</b> Java puro, sem framework</p>
+        <a class="more" href="https://github.com/juanloiola/endpoint-inventory-java" target="_blank" rel="noopener">Ver no GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Redes</span>
+        <h3>Network Health Check</h3>
+        <p>Diagnóstico rápido de hosts: resolução DNS, ping e porta TCP aberta,
+        com resultado consolidado em CSV — a checagem clássica de quando um
+        serviço “caiu”, em um comando só.</p>
+        <p class="stack-line"><b>Stack:</b> C# / .NET 8 · async/await</p>
+        <a class="more" href="https://github.com/juanloiola/network-health-check-csharp" target="_blank" rel="noopener">Ver no GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Redes</span>
+        <h3>Subnet Planner</h3>
+        <p>Calculadora de sub-rede IPv4/CIDR: endereço de rede, broadcast, máscara,
+        faixa de hosts utilizáveis e os casos especiais /31 e /32.</p>
+        <p class="stack-line"><b>Stack:</b> Java puro, sem framework</p>
+        <a class="more" href="https://github.com/juanloiola/subnet-planner-java" target="_blank" rel="noopener">Ver no GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Cibersegurança defensiva</span>
+        <h3>SOC Log Analyzer</h3>
+        <p>Analisa logs de autenticação e detecta tentativas de força bruta por
+        janela deslizante, com ranking de IPs e usuários e saída em Markdown ou JSON.</p>
+        <p class="stack-line"><b>Stack:</b> Python · testes com unittest</p>
+        <a class="more" href="https://github.com/juanloiola/soc-log-analyzer-python" target="_blank" rel="noopener">Ver no GitHub →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Cibersegurança defensiva</span>
+        <h3>TLS Certificate Checker</h3>
+        <p>Verifica certificados TLS de uma lista de hosts: emissor, validade, dias
+        restantes e alerta de vencimento próximo ou certificado expirado.</p>
+        <p class="stack-line"><b>Stack:</b> C# / .NET 8 · SslStream</p>
+        <a class="more" href="https://github.com/juanloiola/tls-certificate-checker-csharp" target="_blank" rel="noopener">Ver no GitHub →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="artigos" class="posts">
+    <h2>Artigos</h2>
+    <p>Notas curtas sobre o que estou aprendendo com os projetos.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Automação</span>
+        <h3><a href="posts/automacao-sla-python.html">Automatizando a análise de SLA do suporte com Python</a></h3>
+        <p>Como transformei a conta manual de chamados fora do SLA em um script
+        simples, testável e reutilizável.</p>
+        <a class="more" href="posts/automacao-sla-python.html">Ler artigo →</a>
+      </article>
+      <article class="card">
+        <span class="tag">Blue Team</span>
+        <h3><a href="posts/deteccao-forca-bruta-logs.html">Detectando força bruta em logs de autenticação</a></h3>
+        <p>O que aprendi construindo um detector de força bruta com janela
+        deslizante — e por que contexto importa mais que contagem.</p>
+        <a class="more" href="posts/deteccao-forca-bruta-logs.html">Ler artigo →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="formacao">
+    <h2>Formação e certificações</h2>
+    <ul class="clean">
+      <li><b>Análise e Desenvolvimento de Sistemas</b> <span>— tecnólogo, Universidade Católica de Brasília</span></li>
+      <li><b>ITIL 4 Foundation</b> <span>— PeopleCert</span></li>
+      <li><b>HDI DAST</b> <span>— suporte técnico</span></li>
+      <li><b>Administrador de Banco de Dados</b> <span>— SENAI</span></li>
+    </ul>
+  </section>
+
+  <section id="contato">
+    <h2>Contato</h2>
+    <p>Quer conversar sobre suporte, infraestrutura, desenvolvimento júnior ou
+    cibersegurança? Me encontra nestes canais:</p>
+    <div class="cta">
+      <a class="btn primary" href="https://www.linkedin.com/in/juan-carlos-8578252b3" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/juanloiola" target="_blank" rel="noopener">GitHub · @juanloiola</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Juan Carlos Loiola Pereira de Oliveira · Brasília, DF</span>
+    <span>Projetos de estudo, construídos para aprender e demonstrar evolução.</span>
+  </div>
+</footer>
+
+</body>
+</html>

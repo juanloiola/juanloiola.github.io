@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatizando a análise de SLA do suporte com Python — Juan Carlos Loiola</title>
+<meta name="description" content="Como transformei a análise manual de chamados fora do SLA em um script Python simples e testável.">
+<style>
+  :root{--bg:#0b0f17;--card:#131e30;--border:#22334f;--text:#e8eef7;--muted:#9fb0c7;--accent:#38bdf8;--accent-2:#34d399}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--border);padding:16px 0}
+  header a{color:var(--muted);text-decoration:none;font-weight:600}
+  header a:hover{color:var(--text)}
+  main{padding:48px 0 64px}
+  .tag{font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-2)}
+  h1{font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.2;letter-spacing:-.02em;margin:12px 0 10px}
+  .meta{color:var(--muted);font-size:.94rem;margin-bottom:30px}
+  h2{font-size:1.3rem;margin:34px 0 10px}
+  p{color:var(--muted);margin-bottom:16px}
+  p b,li b{color:var(--text)}
+  ul{color:var(--muted);margin:0 0 16px 22px}
+  li{margin-bottom:8px}
+  code{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:.92em;color:var(--text)}
+  pre{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;overflow-x:auto;margin-bottom:18px}
+  pre code{background:none;border:none;padding:0}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .box{border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;padding:18px 20px;background:rgba(19,30,48,.55);margin-top:36px}
+  footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><a href="../index.html">← Voltar ao portfólio</a></div>
+</header>
+
+<main class="wrap">
+  <span class="tag">Automação · Python</span>
+  <h1>Automatizando a análise de SLA do suporte com Python</h1>
+  <p class="meta">Juan Carlos Loiola · nota de estudo</p>
+
+  <p>Quem trabalha com suporte conhece a cena: no fim do período, alguém exporta os
+  chamados para uma planilha e começa a contar, na mão, quantos estouraram o SLA,
+  quais categorias mais aparecem e qual foi o tempo médio de resolução. É um trabalho
+  repetitivo, fácil de errar e que consome justamente o tempo de quem deveria estar
+  resolvendo chamado.</p>
+
+  <p>Como estou estudando desenvolvimento, resolvi atacar esse problema com um projeto
+  pequeno: um script em Python que lê a exportação em CSV e devolve o resumo pronto.
+  Não é uma ferramenta que uso profissionalmente — é um <b>projeto de estudo</b>,
+  construído para praticar e para entender, na prática, como automação se aplica à
+  minha rotina de suporte.</p>
+
+  <h2>O problema em dados</h2>
+  <p>A entrada é um CSV simples, do tipo que qualquer ferramenta de chamados exporta:
+  id, categoria, prioridade, status, data de abertura e data de resolução. A partir
+  disso, o script calcula:</p>
+  <ul>
+    <li>volume total e por <b>categoria, prioridade e status</b>;</li>
+    <li><b>tempo médio de resolução</b> dos chamados já resolvidos;</li>
+    <li>quais chamados ficaram <b>fora do SLA</b>, com SLA por prioridade
+    (crítica 4h, alta 8h, média 24h, baixa 72h).</li>
+  </ul>
+
+  <h2>Decisões que tomei estudando</h2>
+  <p><b>Só biblioteca padrão.</b> Usei <code>csv</code>, <code>datetime</code>,
+  <code>collections.Counter</code> e <code>argparse</code> — nada para instalar, o que
+  facilita rodar em qualquer máquina e me obrigou a entender o básico bem feito.</p>
+  <p><b>Chamado aberto não entra na média.</b> Se ainda não foi resolvido, ele conta no
+  volume, mas não no tempo médio nem no SLA. Parece óbvio, mas foi o tipo de regra que
+  eu precisei pensar explicitamente — e que numa planilha manual passa despercebida.</p>
+  <p><b>Saída em Markdown ou JSON.</b> Markdown para colar num relatório ou e-mail;
+  JSON (<code>--json</code>) para outro script consumir depois. A mesma análise, dois
+  públicos diferentes.</p>
+  <p><b>Testes desde o começo.</b> Escrevi testes com <code>unittest</code> usando um
+  CSV de exemplo com resultado conhecido: 6 chamados, 2 fora do SLA. Se eu mudar uma
+  regra e quebrar a conta, o teste avisa. Hoje esses testes rodam automaticamente no
+  GitHub Actions a cada alteração.</p>
+
+  <pre><code>python src/helpdesk_insights.py data/chamados-exemplo.csv
+python src/helpdesk_insights.py data/chamados-exemplo.csv --json
+python -m unittest discover tests</code></pre>
+
+  <h2>O que aprendi</h2>
+  <p>O maior aprendizado não foi sintaxe: foi perceber que <b>o conhecimento de suporte
+  é o diferencial</b>. Saber o que é SLA, por que prioridade muda o prazo e quais
+  números um gestor realmente olha fez o projeto nascer com as perguntas certas. A
+  parte de código foi consequência.</p>
+  <p>Os próximos passos que deixei anotados no repositório são exportar o relatório
+  para arquivo, filtrar por período e ler também exportações em planilha. Um passo de
+  cada vez, sempre com teste.</p>
+
+  <div class="box">
+    <p style="margin:0">Projeto completo, com código, dados de exemplo e testes:
+    <a href="https://github.com/juanloiola/helpdesk-insights-python" target="_blank" rel="noopener">github.com/juanloiola/helpdesk-insights-python</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Juan Carlos Loiola Pereira de Oliveira · Brasília, DF</div>
+</footer>
+
+</body>
+</html>
